@@ -1,3 +1,4 @@
+import { menus } from '../src/categories.js'
 import { rmSync, cpSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 
@@ -9,16 +10,12 @@ for (const file of ['src','public','astro.config.mjs','package.json']) {
 }
 execFileSync('astro', ['build'], { cwd: root, stdio: 'inherit' })
 const output = root + '/dist'
-const routes = ['bruma-cafe', 'fuego-y-mesa']
+
 for (const folder of ['images', '_astro']) {
   cpSync(output + '/' + folder, 'dist/menu/' + folder, {recursive:true})
 }
-for (const slug of ['', ...routes]) {
-  let html = readFileSync(output + '/' + slug + '/index.html','utf8')
-  for (const path of routes) {
-    html = html.replaceAll('href="/' + path + '/"', 'href="/menú/' + path + '/"')
-  }
-  html = html
+for (const { slug } of menus) {
+  const html = readFileSync(output + '/' + slug + '/index.html','utf8')
     .replaceAll('href="/"', 'href="/menú/"')
     .replaceAll('/images/', '/menu/images/').replaceAll('/_astro/', '/menu/_astro/')
   const target = 'dist/menú/' + slug

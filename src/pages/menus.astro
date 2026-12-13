@@ -1,0 +1,19 @@
+---
+import Catalog from '../layouts/Catalog.astro'
+import { menus } from '../categories.js'
+import '../category.css'
+
+const description = 'Distintas identidades. Distintas formas de presentar una experiencia gastronómica.'
+---
+<Catalog
+  category
+  pageTitle="Menús digitales"
+  summary={description}
+  label="DEMOS / MENÚS DIGITALES"
+  items={menus.map(menu => ({ ...menu, href: `/menú/${menu.slug}/` }))}
+  action={{ href: '/', text: 'Todas las demostraciones' }}
+>
+  <Fragment slot="title">Menús <br/>digitales.</Fragment>
+  <Fragment slot="description">{description}</Fragment>
+  <p class="notice">Negocios ficticios <br/>con fines demostrativos.</p>
+</Catalog>
