@@ -18,7 +18,7 @@ for (const slug of ['', ...Object.keys(routes)]) {
   for (const [original, path] of Object.entries(routes)) {
     html = html.replaceAll('href="/' + original + '/"', 'href="/menú/' + path + '/"')
   }
-  html = html.replaceAll('Fuego &amp; Mesa', 'Fuego y Brasas')
+  html = html
     .replaceAll('href="/"', 'href="/menú/"')
     .replaceAll('/images/', '/menu/images/').replaceAll('/_astro/', '/menu/_astro/')
   const target = 'dist/menú/' + (routes[slug] || '')

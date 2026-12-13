@@ -16,7 +16,7 @@ for (const slug of ['bruma-cafe', 'fuego-y-brasas']) {
 }
 console.log('Catálogo, enlaces y recursos de menús verificados.')
 
-assert.match(menu, /Fuego y Brasas/)
-assert.match(read('/menú/fuego-y-brasas'), /<title>Fuego y Brasas/)
+assert.match(menu, /Fuego &amp; Mesa/)
+assert.match(read('/menú/fuego-y-brasas'), /<title>Fuego &amp; Mesa/)
 assert.match(read('/menú/fuego-y-brasas'), /href="\/menú\/"/)
 assert.match(read('/menú/bruma-cafe'), /<title>Bruma/i)
