@@ -1,0 +1,8 @@
+name = "atmosfera-demo"
+compatibility_date = "2026-10-19"
+workers_dev = false
+preview_urls = true
+
+[assets]
+directory = "./dist"
+html_handling = "auto-trailing-slash"

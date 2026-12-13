@@ -1,0 +1,54 @@
+---
+import '@fontsource-variable/bricolage-grotesque/standard.css'
+import '../brand.css'
+import '../catalog.css'
+import { categories } from '../categories.js'
+const studio = 'https://atmosferastudio.cl'
+---
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Demos | Atmósfera Studio</title>
+    <meta name="description" content="Explora las demostraciones digitales de Atmósfera Studio."/>
+    <link rel="icon" href="/favicon.svg"/>
+  </head>
+  <body class="site-shell">
+    <div class="color-field" aria-hidden="true">
+      {['halo','orange','red','blue'].map(layer =>
+        <div class={'field-layer field-' + layer} data-field-layer={layer}></div>)}
+    </div>
+    <header class="site-header">
+      <a class="brand-star" href={studio} aria-label="Volver a Atmósfera Studio"></a>
+      <button class="menu-toggle" aria-label="Abrir menú" aria-controls="nav" aria-expanded="false"><span></span></button>
+    </header>
+    <div class="menu-overlay" id="nav" inert>
+      <nav class="menu-nav" aria-label="Principal">
+        <a class="menu-link" href="#demos">Demos</a>
+        <a class="menu-link" href={studio}>Volver a Atmósfera ↗</a>
+      </nav>
+    </div>
+    <main>
+      <div class="hero">
+        <div class="hero-title-row"><span class="brand-star" aria-hidden="true"></span><h1>Atmósfera</h1></div>
+        <p class="hero-kicker">Laboratorio de experiencias digitales</p>
+      </div>
+      <section id="demos" aria-labelledby="title">
+        <span class="label">DEMOS</span>
+        <div class="reading-veil"><h2 id="title">Explora <br/>nuestras demos.</h2>
+        <p>Una muestra de lo que podemos crear para tu negocio.</p></div>
+        {categories.map(({title, description, href}) => (
+          <a class="card" href={href}>
+            <span><strong>{title}</strong>{description}</span>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M2 12h19m-9-9 9 9-9 9"/>
+            </svg>
+          </a>
+        ))}
+        <a class="cta" href="mailto:hola@atmosferastudio.cl">Conversemos</a>
+      </section>
+    </main>
+    <script>import '../interaction.js'</script>
+  </body>
+</html>
