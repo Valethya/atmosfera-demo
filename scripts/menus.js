@@ -1,8 +1,9 @@
-import { cpSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { rmSync, cpSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 
 // Compilar el proyecto fijado en Git sin escribir en el submódulo.
 const root = '.menu-build'
+rmSync(root, { recursive:true, force:true })
 for (const file of ['src','public','astro.config.mjs','package.json']) {
   cpSync('menus/' + file, root + '/' + file, { recursive: true, force: true })
 }

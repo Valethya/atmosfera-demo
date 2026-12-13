@@ -14,7 +14,7 @@ const studio = 'https://atmosferastudio.cl'
     <meta name="description" content="Explora las demostraciones digitales de Atmósfera Studio."/>
     <link rel="icon" href="/favicon.svg"/>
   </head>
-  <body class="site-shell">
+  <body><div class="site-shell">
     <div class="color-field" aria-hidden="true">
       {['halo','orange','red','blue'].map(layer =>
         <div class={'field-layer field-' + layer} data-field-layer={layer}></div>)}
@@ -49,6 +49,6 @@ const studio = 'https://atmosferastudio.cl'
         <a class="cta" href="mailto:hola@atmosferastudio.cl">Conversemos</a>
       </section>
     </main>
-    <script>import '../interaction.js'</script>
+    </div><script>import '../interaction.js'</script>
   </body>
 </html>
