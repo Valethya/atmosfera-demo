@@ -5,13 +5,18 @@ import { categories } from '../src/categories.js'
 const read = path => readFileSync('dist' + path + '/index.html', 'utf8')
 const home = read('')
 for (const { href } of categories) assert.ok(home.includes('href="' + href + '"'))
-const menu = read('/menu')
-for (const slug of ['cafeteria', 'hamburgueseria']) {
-  assert.ok(menu.includes('href="/menu/' + slug + '/"'))
-  const page = read('/menu/' + slug)
+const menu = read('/menú')
+for (const slug of ['bruma-cafe', 'fuego-y-brasas']) {
+  assert.ok(menu.includes('href="/menú/' + slug + '/"'))
+  const page = read('/menú/' + slug)
   assert.match(page, /<img /)
   for (const [url] of page.matchAll(/\/(?:menu\/)?(?:images|_astro)\/[\w./-]+/g)) {
     assert.ok(url.startsWith('/menu/') && existsSync('dist' + url), url)
   }
 }
 console.log('Catálogo, enlaces y recursos de menús verificados.')
+
+assert.match(menu, /Fuego y Brasas/)
+assert.match(read('/menú/fuego-y-brasas'), /<title>Fuego y Brasas/)
+assert.match(read('/menú/fuego-y-brasas'), /href="\/menú\/"/)
+assert.match(read('/menú/bruma-cafe'), /<title>Bruma/i)

@@ -9,18 +9,19 @@ for (const file of ['src','public','astro.config.mjs','package.json']) {
 }
 execFileSync('astro', ['build'], { cwd: root, stdio: 'inherit' })
 const output = root + '/dist'
-const routes = { 'bruma-cafe': 'cafeteria', 'fuego-y-mesa': 'hamburgueseria' }
+const routes = { 'bruma-cafe': 'bruma-cafe', 'fuego-y-mesa': 'fuego-y-brasas' }
 for (const folder of ['images', '_astro']) {
   cpSync(output + '/' + folder, 'dist/menu/' + folder, {recursive:true})
 }
 for (const slug of ['', ...Object.keys(routes)]) {
   let html = readFileSync(output + '/' + slug + '/index.html','utf8')
   for (const [original, path] of Object.entries(routes)) {
-    html = html.replaceAll('href="/' + original + '/"', 'href="/menu/' + path + '/"')
+    html = html.replaceAll('href="/' + original + '/"', 'href="/menú/' + path + '/"')
   }
-  html = html.replaceAll('href="/"', 'href="/menu/"')
+  html = html.replaceAll('Fuego &amp; Mesa', 'Fuego y Brasas')
+    .replaceAll('href="/"', 'href="/menú/"')
     .replaceAll('/images/', '/menu/images/').replaceAll('/_astro/', '/menu/_astro/')
-  const target = 'dist/menu/' + (routes[slug] || '')
+  const target = 'dist/menú/' + (routes[slug] || '')
   mkdirSync(target, {recursive:true})
   writeFileSync(target + '/index.html', html)
 }
