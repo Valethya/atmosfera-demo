@@ -21,8 +21,10 @@ Usar la preview del build para probar los menús. El servidor de desarrollo de A
 
 ## Cloudflare
 
-wrangler.toml configura Workers Static Assets sin funciones, rutas de dominio ni workers.dev de producción. Solo se entrega dist. El modo auto-trailing-slash normaliza las rutas de directorio. No activar despliegue automático a producción.
+Workers Static Assets sirve únicamente dist. El archivo wrangler.toml reserva la ruta de producción para demo.atmosferastudio.cl mediante Custom Domain. La URL de producción workers.dev permanece desactivada. Las previews se sirven aparte.
 
-1. En la cuenta correcta, verificar la zona, los registros DNS de demo, los dominios personalizados y las rutas de Workers y Pages. Revisar la asociación en Vercel y conservar la configuración anterior para reversión. El DNS público observado devolvió 64.29.17.1 y 216.198.79.65. El 503 observado no identifica el origen. El repositorio de menús contiene configuración de Workers y una guía de Pages, sin confirmación del despliegue activo.
-2. Con acceso autorizado y tras comprobar que el nombre está libre, preparar una versión de prueba con Wrangler 4 y un proyecto independiente. Para un Worker ya inicializado usar `npx wrangler@4 versions upload`. Si el alta exige un primer despliegue, esperar aprobación. No incluir secretos en Git. No contratar servicios adicionales.
-3. Probar las cuatro rutas con y sin barra, imágenes responsivas, CSS y enlaces de retorno en la versión de prueba. Comprobar Safari y Chrome en dispositivos reales. Tras aprobación visual, promover únicamente la versión revisada y asociar exclusivamente demo.atmosferastudio.cl cuando se hayan resuelto las dependencias. No borrar registros a ciegas. Ante errores, revertir a la versión y asociación anteriores.
+- Compilación en Workers Builds con `npm run build && npm test`.
+- Para revisar main sin actualizar producción usar `npx wrangler@latest preview --name revision` como Deploy command. Para otras ramas usar `npx wrangler@latest preview` como Preview command.
+- Para publicar una revisión aprobada usar `npx wrangler@latest deploy` en Deploy command y ejecutar el build aprobado. Reponer el comando de revisión después si se quieren revisar los cambios futuros antes de publicarlos.
+- Si Cloudflare informa de un conflicto DNS, detenerse y revisar el registro exacto antes de autorizar cualquier sustitución. No eliminar el comodín ni cambiar otros subdominios.
+- Comprobar HTTPS, la portada, los enlaces de /menú/ y los recursos estáticos. Para revertir una actualización, seleccionar la versión anterior del mismo Worker en Deployments.
