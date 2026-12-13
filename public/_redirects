@@ -2,9 +2,13 @@
 /menu/ /men%C3%BA/ 302
 /menu/cafeteria /men%C3%BA/bruma-cafe/ 302
 /menu/cafeteria/ /men%C3%BA/bruma-cafe/ 302
-/menu/hamburgueseria /men%C3%BA/fuego-y-brasas/ 302
-/menu/hamburgueseria/ /men%C3%BA/fuego-y-brasas/ 302
+/menu/hamburgueseria /men%C3%BA/fuego-y-mesa/ 302
+/menu/hamburgueseria/ /men%C3%BA/fuego-y-mesa/ 302
 /menu/bruma-cafe /men%C3%BA/bruma-cafe/ 302
 /menu/bruma-cafe/ /men%C3%BA/bruma-cafe/ 302
-/menu/fuego-y-brasas /men%C3%BA/fuego-y-brasas/ 302
-/menu/fuego-y-brasas/ /men%C3%BA/fuego-y-brasas/ 302
+/menu/fuego-y-brasas /men%C3%BA/fuego-y-mesa/ 302
+/menu/fuego-y-brasas/ /men%C3%BA/fuego-y-mesa/ 302
+/men%C3%BA/fuego-y-brasas /men%C3%BA/fuego-y-mesa/ 301
+/men%C3%BA/fuego-y-brasas/ /men%C3%BA/fuego-y-mesa/ 301
+/menu/fuego-y-mesa /men%C3%BA/fuego-y-mesa/ 302
+/menu/fuego-y-mesa/ /men%C3%BA/fuego-y-mesa/ 302

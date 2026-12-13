@@ -6,7 +6,7 @@ const read = path => readFileSync('dist' + path + '/index.html', 'utf8')
 const home = read('')
 for (const { href } of categories) assert.ok(home.includes('href="' + href + '"'))
 const menu = read('/menú')
-for (const slug of ['bruma-cafe', 'fuego-y-brasas']) {
+for (const slug of ['bruma-cafe', 'fuego-y-mesa']) {
   assert.ok(menu.includes('href="/menú/' + slug + '/"'))
   const page = read('/menú/' + slug)
   assert.match(page, /<img /)
@@ -17,6 +17,6 @@ for (const slug of ['bruma-cafe', 'fuego-y-brasas']) {
 console.log('Catálogo, enlaces y recursos de menús verificados.')
 
 assert.match(menu, /Fuego &amp; Mesa/)
-assert.match(read('/menú/fuego-y-brasas'), /<title>Fuego &amp; Mesa/)
-assert.match(read('/menú/fuego-y-brasas'), /href="\/menú\/"/)
+assert.match(read('/menú/fuego-y-mesa'), /<title>Fuego &amp; Mesa/)
+assert.match(read('/menú/fuego-y-mesa'), /href="\/menú\/"/)
 assert.match(read('/menú/bruma-cafe'), /<title>Bruma/i)
