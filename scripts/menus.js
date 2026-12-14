@@ -15,9 +15,13 @@ for (const folder of ['images', '_astro']) {
   cpSync(output + '/' + folder, 'dist/menu/' + folder, {recursive:true})
 }
 for (const { slug } of menus) {
-  const html = readFileSync(output + '/' + slug + '/index.html','utf8')
+  let html = readFileSync(output + '/' + slug + '/index.html','utf8')
     .replaceAll('href="/"', 'href="/menú/"')
     .replaceAll('/images/', '/menu/images/').replaceAll('/_astro/', '/menu/_astro/')
+  if (slug === 'bruma-cafe') {
+    const backLink = '<a href="/menú/" style="display:grid;place-items:center;min-height:44px;color:#243629;font-size:.875rem;font-weight:700;text-decoration:underline;text-underline-offset:3px">← Ver otras demostraciones</a>'
+    html = html.replace(/<p class="disclaimer"[^>]*>.*?<\/p>/s, '$&' + backLink)
+  }
   const target = 'dist/menú/' + slug
   mkdirSync(target, {recursive:true})
   writeFileSync(target + '/index.html', html)

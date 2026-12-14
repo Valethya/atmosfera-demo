@@ -10,6 +10,7 @@ for (const slug of ['bruma-cafe', 'fuego-y-mesa']) {
   assert.ok(menu.includes('href="/menú/' + slug + '/"'))
   const page = read('/menú/' + slug)
   assert.match(page, /<img /)
+  assert.match(page, /<a href="\/menú\/"[^>]*>← Ver otras demostraciones<\/a>/)
   for (const [url] of page.matchAll(/\/(?:menu\/)?(?:images|_astro)\/[\w./-]+/g)) {
     assert.ok(url.startsWith('/menu/') && existsSync('dist' + url), url)
   }
